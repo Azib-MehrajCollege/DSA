@@ -6,12 +6,21 @@ void strCpy(char str[], char cpyStr[]) {
         i++;
     }
 }
+void ptrCpy(char* str, char* cpyStr) {
+    while (*str != '\0') {
+        *cpyStr = *str;
+        str++;
+        cpyStr++;
+    }
+}
 int main() {
     char str[100];
     fgets(str,100,stdin);
     char cpyStr[100];
-    strCpy(str,cpyStr);
+    // strCpy(str,cpyStr);
     printf("this is a copy string: ");
+    // puts(cpyStr);
+    ptrCpy(str, cpyStr);
     puts(cpyStr);
     return 0;
 }

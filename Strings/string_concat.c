@@ -14,6 +14,20 @@ void strConcat(char str1[], char str2[], char concat[]) {
     }
     concat[i-1]='\0';
 }
+void ptrConcat(char* str1, char* str2, char* concat) {
+    while (*str1!='\0') {
+        *concat=*str1;
+        concat++;
+        str1++;
+    }
+    concat--;
+    while (*str2!='\0') {
+        *concat=*str2;
+        concat++;
+        str2++;
+    }
+    *(--concat)='\0';
+}
 int main() {
     char str1[50];
     printf("Enter ist string: ");
@@ -22,7 +36,9 @@ int main() {
     printf("Enter 2nd string: ");
     fgets(str2,50,stdin);
     char concat[sizeof(str1)+sizeof(str2)];
-    strConcat(str1,str2,concat);
+    // strConcat(str1,str2,concat);
+    // puts(concat);
+    ptrConcat(str1,str2,concat);
     puts(str1);
     puts(str2);
     printf("Concatinated string: ");
