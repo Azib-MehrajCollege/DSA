@@ -43,7 +43,7 @@ void pop(Stack* s) {
     s->size--;
 }
 void isEmpty(Stack* s) {
-    if (!s->top) printf("Empty.\n");
+    if (!s->size) printf("Empty.\n");
     else printf("Not empty.\n");
 }
 void peek(const Stack* s) {
