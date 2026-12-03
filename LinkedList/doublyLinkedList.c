@@ -4,15 +4,18 @@ typedef struct Node {
     int data;
     struct Node* next;
     struct Node* prev;
-}Node;
-typedef struct List {
+} Node;
+
+typedef struct Dlist {
     Node* head;
     int size;
-}List;
-void newList(List* list) {
-    list->head = NULL;
-    list->size = 0;
+} Dlist;
+
+void newdlist(Dlist* dlist) {
+    dlist->head = NULL;
+    dlist->size = 0;
 }
+
 Node* newNode(int val) {
     Node* newNode = malloc(sizeof(Node));
     if (newNode == NULL) {
@@ -24,8 +27,9 @@ Node* newNode(int val) {
     newNode->prev = NULL;
     return newNode;
 }
-void traversalFwd(List* list) {
-    Node* p = list->head;
+
+void traversalFwd(Dlist* dlist) {
+    Node* p = dlist->head;
     printf("NULL<->");
     while (p != NULL) {
         printf("%d<->", p->data);
@@ -33,10 +37,15 @@ void traversalFwd(List* list) {
     }
     printf("NULL\n");
 }
-void traversalBkwd(List* list) {
-    Node* p = list->head;
-    while(p->next!=NULL) {
-        p=p->next;
+
+void traversalBkwd(Dlist* dlist) {
+    if (dlist->head == NULL) {
+        printf("NULL\n");
+        return;
+    }
+    Node* p = dlist->head;
+    while (p->next != NULL) {
+        p = p->next;
     }
     printf("NULL<->");
     while (p != NULL) {
@@ -45,77 +54,83 @@ void traversalBkwd(List* list) {
     }
     printf("NULL\n");
 }
-void push_front(List* list,int val) {
-    Node* node = newNode(val);
-    list->size ++;
-    if(list->head == NULL) {
-        list->head = node;
-        return;
-    }
-    node->next = list->head;
-    list->head->prev =  node;
-    list->head = node;
 
-}
-void push_back(List* list,int val) {
+void push_front(Dlist* dlist, int val) {
     Node* node = newNode(val);
-    list->size++;   
-    if(list->head == NULL) {
-        list->head = node;
+    dlist->size++;
+    if (dlist->head == NULL) {
+        dlist->head = node;
         return;
     }
-    Node* p = list->head;
-    while (p->next!=NULL) {
+    node->next = dlist->head;
+    dlist->head->prev = node;
+    dlist->head = node;
+}
+
+void push_back(Dlist* dlist, int val) {
+    Node* node = newNode(val);
+    dlist->size++;
+    if (dlist->head == NULL) {
+        dlist->head = node;
+        return;
+    }
+    Node* p = dlist->head;
+    while (p->next != NULL) {
         p = p->next;
     }
     p->next = node;
-    node->prev=p;
+    node->prev = p;
 }
-void pop_front(List* list) {
-    if (!list->head) {
-        printf("Empty list.\n");
+
+void pop_front(Dlist* dlist) {
+    if (!dlist->head) {
+        printf("Empty dlist.\n");
         return;
     }
-    Node* dummy = list->head;
-    list->head = list->head->next;
-    list->head->prev = NULL;
+    Node* dummy = dlist->head;
+    dlist->head = dlist->head->next;
+    if (dlist->head != NULL) {
+        dlist->head->prev = NULL;
+    }
     free(dummy);
-    list->size--;
+    dlist->size--;
 }
-void pop_back(List* list) {
-    if (!list->head) {
-        printf("Empty list.\n");
+
+void pop_back(Dlist* dlist) {
+    if (!dlist->head) {
+        printf("Empty dlist.\n");
         return;
     }
-    if(list->head->next==NULL) {
-        free(list->head);
-        list->head = NULL; 
-        list->size--;
+    if (dlist->head->next == NULL) {
+        free(dlist->head);
+        dlist->head = NULL;
+        dlist->size--;
         return;
     }
-    Node* p = list->head;
+    Node* p = dlist->head;
     while (p->next != NULL) {
         p = p->next;
     }
     p->prev->next = NULL;
     free(p);
-    list->size--;
+    dlist->size--;
 }
-void insert_at(List* list, int val, int pos) {
-    if (pos < 0 || pos > list->size) {
+
+void insert_at(Dlist* dlist, int val, int pos) {
+    if (pos < 0 || pos > dlist->size) {
         printf("Invalid position.\n");
         return;
     }
-    if (pos==0) {
-        push_front(list, val);
+    if (pos == 0) {
+        push_front(dlist, val);
         return;
     }
-    if (pos==list->size) {
-        push_back(list, val);
+    if (pos == dlist->size) {
+        push_back(dlist, val);
         return;
     }
     Node* node = newNode(val);
-    Node* p = list->head;
+    Node* p = dlist->head;
     for (int i = 0; i < pos - 1; i++) {
         p = p->next;
     }
@@ -123,44 +138,54 @@ void insert_at(List* list, int val, int pos) {
     node->prev = p;
     p->next->prev = node;
     p->next = node;
-    list->size++;
+    dlist->size++;
 }
-void delete_at(List* list, int pos) {
-    if (!list->head) {
-        printf("Empty list.\n");
+
+void delete_at(Dlist* dlist, int pos) {
+    if (!dlist->head) {
+        printf("Empty dlist.\n");
         return;
     }
-    if (pos < 0 || pos >= list->size) {
+    if (pos < 0 || pos >= dlist->size) {
         printf("Invalid position.\n");
         return;
     }
     if (pos == 0) {
-        pop_front(list);
+        pop_front(dlist);
         return;
     }
-    if (pos == list->size - 1) {
-        pop_back(list);
+    if (pos == dlist->size - 1) {
+        pop_back(dlist);
         return;
     }
-    Node* p = list->head;
+    Node* p = dlist->head;
     for (int i = 0; i < pos; i++) {
         p = p->next;
     }
     p->prev->next = p->next;
     p->next->prev = p->prev;
     free(p);
-    list->size--;
+    dlist->size--;
 }
+
+// Helper to free allocated nodes before exit
+void freedlist(Dlist* dlist) {
+    while (dlist->head != NULL) {
+        pop_front(dlist);
+    }
+}
+
 int main() {
-    List ll;
-    newList(&ll);
+    Dlist ll;
+    newdlist(&ll);
     push_front(&ll, 10);
     push_front(&ll, 20);
     push_front(&ll, 30);
     push_back(&ll, 40);
-    insert_at(&ll,25,2);
-    delete_at(&ll,2);
+    insert_at(&ll, 25, 2);
+    delete_at(&ll, 2);
     traversalFwd(&ll);
     traversalBkwd(&ll);
-    return 0;
+    freedlist(&ll);
+return 0;
 }
